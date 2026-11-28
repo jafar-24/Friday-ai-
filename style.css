@@ -1,0 +1,969 @@
+/* =========================================
+   F.R.I.D.A.Y. 1.0
+   Creator: Jafar Muhammad Lawal
+   Cinematic Black & Orange Interface
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #050505;
+    --panel: #0b0b0b;
+    --panel-light: #111111;
+    --orange: #ff7900;
+    --orange-light: #ff9d36;
+    --orange-dark: #a84700;
+    --text: #f4f4f4;
+    --muted: #777777;
+    --border: rgba(255, 121, 0, 0.18);
+    --glow: rgba(255, 121, 0, 0.45);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND EFFECTS */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 121, 0, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 121, 0, 0.025) 1px, transparent 1px);
+    background-size: 45px 45px;
+    pointer-events: none;
+    z-index: -2;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(
+        circle at 50% 40%,
+        rgba(255, 100, 0, 0.08),
+        transparent 55%
+    );
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* MAIN APP */
+
+.app {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background: rgba(8, 8, 8, 0.96);
+    border-right: 1px solid var(--border);
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 5;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 50px;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    border: 1px solid var(--orange);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--orange);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    box-shadow: 0 0 18px rgba(255, 121, 0, 0.15);
+    transform: rotate(45deg);
+}
+
+.brand-icon span {
+    transform: rotate(-45deg);
+}
+
+.brand h1,
+.brand-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 17px;
+    letter-spacing: 3px;
+    color: var(--text);
+}
+
+.brand small {
+    display: block;
+    color: var(--orange);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 5px;
+}
+
+/* NAVIGATION */
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 15px;
+    color: #888;
+    text-decoration: none;
+    font-size: 16px;
+    letter-spacing: 1px;
+    border: 1px solid transparent;
+    transition: 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--orange);
+    background: rgba(255, 121, 0, 0.07);
+    border-color: var(--border);
+    box-shadow: inset 3px 0 var(--orange);
+}
+
+.nav-link span:first-child {
+    font-size: 19px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 25px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.sidebar-bottom strong {
+    color: var(--orange);
+    display: block;
+    margin-bottom: 7px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 25px 35px;
+    position: relative;
+}
+
+/* TOP BAR */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 30px;
+}
+
+.topbar h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 3px;
+}
+
+.topbar small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 7px;
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #aaa;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: #ff7900;
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--orange);
+    animation: statusPulse 1.8s infinite;
+}
+
+/* WELCOME PANEL */
+
+.welcome-panel {
+    text-align: center;
+    padding: 15px 0 25px;
+}
+
+.welcome-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: var(--orange);
+    margin-bottom: 12px;
+}
+
+.welcome-panel h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(20px, 3vw, 30px);
+    letter-spacing: 3px;
+    font-weight: 500;
+}
+
+.welcome-panel p {
+    color: #777;
+    font-size: 15px;
+    margin-top: 10px;
+    letter-spacing: 1px;
+}
+
+.welcome-mark {
+    color: var(--orange);
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* ARC REACTOR SECTION */
+
+.core-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0 35px;
+}
+
+.core-heading {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--orange);
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+.live-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #888;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 22px;
+}
+
+/* REACTOR BODY */
+
+.core {
+    width: 230px;
+    height: 230px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 0 20px rgba(255, 121, 0, 0.15));
+}
+
+/* OUTER RING */
+
+.core::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 121, 0, 0.25);
+    background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        var(--orange) 45deg,
+        transparent 90deg,
+        transparent 180deg,
+        var(--orange-dark) 230deg,
+        transparent 280deg,
+        transparent 360deg
+    );
+    mask: radial-gradient(
+        circle,
+        transparent 64%,
+        black 65%,
+        black 68%,
+        transparent 69%
+    );
+    animation: reactorSpin 8s linear infinite;
+}
+
+.core::after {
+    content: "";
+    position: absolute;
+    inset: 17px;
+    border: 1px solid rgba(255, 121, 0, 0.35);
+    border-radius: 50%;
+    box-shadow:
+        0 0 15px rgba(255, 121, 0, 0.1),
+        inset 0 0 15px rgba(255, 121, 0, 0.08);
+}
+
+/* REACTOR RINGS */
+
+.core-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid transparent;
+}
+
+.ring-one {
+    inset: 23px;
+    border-top-color: var(--orange);
+    border-bottom-color: rgba(255, 121, 0, 0.3);
+    animation: reactorSpin 5s linear infinite;
+}
+
+.ring-two {
+    inset: 39px;
+    border-left-color: var(--orange-light);
+    border-right-color: rgba(255, 121, 0, 0.25);
+    animation: reactorSpinReverse 3.5s linear infinite;
+}
+
+.ring-three {
+    inset: 55px;
+    border-top-color: rgba(255, 157, 54, 0.8);
+    border-bottom-color: rgba(255, 121, 0, 0.2);
+    animation: reactorSpin 2.5s linear infinite;
+}
+
+/* ENERGY FIELD */
+
+.core-center {
+    width: 82px;
+    height: 82px;
+    position: relative;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        #fff4df 0%,
+        #ffb45e 18%,
+        #ff7900 40%,
+        rgba(255, 121, 0, 0.25) 65%,
+        transparent 75%
+    );
+    box-shadow:
+        0 0 15px var(--orange),
+        0 0 35px rgba(255, 121, 0, 0.8),
+        0 0 65px rgba(255, 121, 0, 0.35);
+    animation: corePulse 2s ease-in-out infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.core-letter {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    color: #fff;
+    text-shadow:
+        0 0 10px #fff,
+        0 0 25px var(--orange);
+}
+
+/* REACTOR DESCRIPTION */
+
+.core-description {
+    color: #777;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-align: center;
+    max-width: 300px;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+/* SYSTEM CARDS */
+
+.system-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin: 10px 0 30px;
+}
+
+.system-card {
+    background: linear-gradient(
+        145deg,
+        rgba(20, 20, 20, 0.95),
+        rgba(8, 8, 8, 0.95)
+    );
+    border: 1px solid var(--border);
+    padding: 20px;
+    min-height: 115px;
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.system-card:hover {
+    border-color: rgba(255, 121, 0, 0.55);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 121, 0, 0.08);
+}
+
+.system-card::after {
+    content: "";
+    position: absolute;
+    right: -25px;
+    bottom: -25px;
+    width: 70px;
+    height: 70px;
+    border: 1px solid rgba(255, 121, 0, 0.12);
+    transform: rotate(45deg);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.card-symbol {
+    color: var(--orange);
+    font-size: 22px;
+}
+
+.card-status {
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.system-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 500;
+    margin-bottom: 7px;
+}
+
+.system-card p {
+    color: #777;
+    font-size: 13px;
+}
+/* =========================================
+   F.R.I.D.A.Y. 1.0
+   PART 2 — CHAT, INPUT & RESPONSIVE DESIGN
+========================================= */
+
+/* ASSISTANT PANEL */
+
+.assistant-panel {
+    background: rgba(9, 9, 9, 0.96);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+}
+
+.assistant-panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--orange),
+        transparent
+    );
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.panel-heading h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 500;
+}
+
+.terminal-indicator {
+    color: var(--orange);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* CHAT AREA */
+
+.chat-area {
+    height: 300px;
+    overflow-y: auto;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--orange-dark) #111;
+}
+
+.chat-area::-webkit-scrollbar {
+    width: 5px;
+}
+
+.chat-area::-webkit-scrollbar-track {
+    background: #111;
+}
+
+.chat-area::-webkit-scrollbar-thumb {
+    background: var(--orange-dark);
+}
+
+/* CHAT MESSAGES */
+
+.message {
+    max-width: 85%;
+    padding: 14px 17px;
+    font-size: 16px;
+    line-height: 1.6;
+    position: relative;
+    animation: messageAppear 0.3s ease;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.friday-message {
+    align-self: flex-start;
+    background: rgba(255, 121, 0, 0.045);
+    border-left: 2px solid var(--orange);
+    color: #ddd;
+}
+
+.user-message {
+    align-self: flex-end;
+    background: rgba(255, 255, 255, 0.035);
+    border-right: 2px solid #777;
+    color: #f5f5f5;
+}
+
+.message-label {
+    display: block;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--orange);
+    margin-bottom: 7px;
+}
+
+.user-message .message-label {
+    color: #aaa;
+    text-align: right;
+}
+
+/* COMMAND INPUT */
+
+.command-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 18px;
+    border-top: 1px solid var(--border);
+    background: #080808;
+}
+
+#commandInput {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    background: #111;
+    border: 1px solid rgba(255, 121, 0, 0.18);
+    outline: none;
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    letter-spacing: 1px;
+    padding: 0 15px;
+    transition: 0.25s ease;
+}
+
+#commandInput::placeholder {
+    color: #555;
+}
+
+#commandInput:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 15px rgba(255, 121, 0, 0.08);
+}
+
+/* BUTTONS */
+
+.icon-button,
+.send-button {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: #111;
+    color: var(--orange);
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.icon-button:hover {
+    background: rgba(255, 121, 0, 0.1);
+    border-color: var(--orange);
+    box-shadow: 0 0 15px rgba(255, 121, 0, 0.12);
+}
+
+.send-button {
+    background: var(--orange);
+    color: #000;
+    border-color: var(--orange);
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.send-button:hover {
+    background: var(--orange-light);
+    box-shadow: 0 0 20px rgba(255, 121, 0, 0.35);
+    transform: translateY(-1px);
+}
+
+.send-button:active,
+.icon-button:active {
+    transform: scale(0.95);
+}
+
+/* COMMAND FOOTER */
+
+.command-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 20px 16px;
+    color: #555;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.command-footer span {
+    color: #777;
+}
+
+.footer {
+    text-align: center;
+    padding: 25px 10px 10px;
+    color: #444;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.footer strong {
+    color: var(--orange-dark);
+    font-weight: 500;
+}
+
+/* ANIMATIONS */
+
+@keyframes reactorSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes reactorSpinReverse {
+    from {
+        transform: rotate(360deg);
+    }
+
+    to {
+        transform: rotate(0deg);
+    }
+}
+
+@keyframes corePulse {
+    0%,
+    100% {
+        transform: scale(0.96);
+        filter: brightness(0.9);
+    }
+
+    50% {
+        transform: scale(1.05);
+        filter: brightness(1.25);
+    }
+}
+
+@keyframes statusPulse {
+    0%,
+    100% {
+        opacity: 1;
+        box-shadow: 0 0 12px var(--orange);
+    }
+
+    50% {
+        opacity: 0.45;
+        box-shadow: 0 0 3px var(--orange);
+    }
+}
+
+@keyframes messageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TABLET */
+
+@media (max-width: 1050px) {
+    .sidebar {
+        width: 210px;
+        padding: 25px 15px;
+    }
+
+    .main-content {
+        padding: 25px 22px;
+    }
+
+    .system-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .core {
+        width: 210px;
+        height: 210px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    .app {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 15px 18px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+        margin-bottom: 18px;
+    }
+
+    .navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 7px;
+    }
+
+    .nav-link {
+        padding: 9px 12px;
+        font-size: 13px;
+        gap: 8px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .main-content {
+        padding: 20px 15px;
+    }
+
+    .topbar {
+        margin-bottom: 22px;
+    }
+
+    .topbar h2 {
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    .system-status {
+        font-size: 10px;
+    }
+
+    .welcome-panel h2 {
+        font-size: 20px;
+        letter-spacing: 2px;
+    }
+
+    .welcome-text {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .core {
+        width: 190px;
+        height: 190px;
+    }
+
+    .core-center {
+        width: 70px;
+        height: 70px;
+    }
+
+    .core-letter {
+        font-size: 25px;
+    }
+
+    .system-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .system-card {
+        min-height: 95px;
+        padding: 16px;
+    }
+
+    .chat-area {
+        height: 280px;
+        padding: 15px;
+    }
+
+    .message {
+        max-width: 95%;
+        font-size: 15px;
+    }
+
+    .command-box {
+        gap: 7px;
+        padding: 12px 10px;
+    }
+
+    #commandInput {
+        height: 44px;
+        font-size: 14px;
+        padding: 0 10px;
+    }
+
+    .icon-button,
+    .send-button {
+        width: 42px;
+        height: 44px;
+        font-size: 18px;
+    }
+
+    .command-footer {
+        padding: 0 12px 13px;
+        font-size: 9px;
+    }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 380px) {
+    .brand h1,
+    .brand-name {
+        font-size: 14px;
+        letter-spacing: 2px;
+    }
+
+    .brand-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .nav-link {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+
+    .core {
+        width: 170px;
+        height: 170px;
+    }
+
+    .core-center {
+        width: 62px;
+        height: 62px;
+    }
+
+    .command-box {
+        gap: 5px;
+    }
+
+    .icon-button,
+    .send-button {
+        width: 38px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
