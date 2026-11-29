@@ -1,0 +1,11 @@
+{
+  "name": "F.R.I.D.A.Y. 1.0",
+  "short_name": "F.R.I.D.A.Y.",
+  "description": "Personal AI Assistant created by Jafar Muhammad Lawal",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070707",
+  "theme_color": "#ff6a00"
+}
